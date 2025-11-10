@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Entry System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!---------------Page Container----------------->
+    <div class="container">
+        
+        <!-----------------Header----------------->
+        <div class="header">
+            <h1>📋 Data Entry Management System Demo</h1>
+            <p>数据录入管理系统 | JavaScript Exam Solution Testing Only</p>
+        </div>
+
+        <!-----------------Data Entry Form----------------->
+        <div class="form-section">
+            <h2>➕ Add New Entry (添加新条目)</h2>
+            <form id="dataForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Name (姓名) *</label>
+                        <input type="text" id="name" required placeholder="Enter full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address (电子邮箱) *</label>
+                        <input type="email" id="email" required placeholder="example@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number (电话号码) *</label>
+                        <input type="tel" id="phone" required placeholder="+60 12-345 6789">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State (州/省) *</label>
+                        <select id="state" required>
+                            <option value="">-- Select State --</option>
+                            <option value="Johor">Johor (柔佛)</option>
+                            <option value="Kedah">Kedah (吉打)</option>
+                            <option value="Kelantan">Kelantan (吉兰丹)</option>
+                            <option value="Malacca">Malacca (马六甲)</option>
+                            <option value="Negeri Sembilan">Negeri Sembilan (森美兰)</option>
+                            <option value="Pahang">Pahang (彭亨)</option>
+                            <option value="Penang">Penang (槟城)</option>
+                            <option value="Perak">Perak (霹雳)</option>
+                            <option value="Perlis">Perlis (玻璃市)</option>
+                            <option value="Sabah">Sabah (沙巴)</option>
+                            <option value="Sarawak">Sarawak (砂拉越)</option>
+                            <option value="Selangor">Selangor (雪兰莪)</option>
+                            <option value="Terengganu">Terengganu (登嘉楼)</option>
+                            <option value="Kuala Lumpur">Kuala Lumpur (吉隆坡)</option>
+                            <option value="Labuan">Labuan (纳闽)</option>
+                            <option value="Putrajaya">Putrajaya (布城)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City (城市) *</label>
+                        <input type="text" id="city" required placeholder="Enter city name">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="address">Address (地址) *</label>
+                        <textarea id="address" required placeholder="Enter full address"></textarea>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-primary">✓ Add Entry (添加条目)</button>
+                    <button type="reset" class="btn btn-secondary">✕ Clear Form (清空表单)</button>
+                </div>
+            </form>
+        </div>
+
+        <!-----------------Filter & Control----------------->
+        <div class="controls-section">
+            <h3>🔍 Filter & Controls (筛选与控制)</h3>
+            <div class="filter-grid">
+                <div class="form-group"><label for="filterName">Filter by Name (按姓名)</label><input type="text" id="filterName"></div>
+                <div class="form-group"><label for="filterEmail">Filter by Email (按邮箱)</label><input type="text" id="filterEmail"></div>
+                <div class="form-group"><label for="filterPhone">Filter by Phone (按电话)</label><input type="text" id="filterPhone"></div>
+            </div>
+
+            <div class="control-buttons">
+                <button class="btn btn-primary" onclick="sortByName()">⬆️ Sort by Name</button>
+                <button class="btn btn-primary" onclick="groupByState()">📊 Group by State</button>
+                <button class="btn btn-primary" onclick="groupByCity()">🏙️ Group by City</button>
+                <button class="btn btn-secondary" onclick="clearFilters()">🔄 Reset View</button>
+                <button class="btn btn-danger" onclick="clearAllData()">🗑️ Clear All</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card"><h4>Total Entries</h4><p id="totalCount">0</p></div>
+                <div class="stat-card"><h4>Visible Entries</h4><p id="visibleCount">0</p></div>
+                <div class="stat-card"><h4>States Covered</h4><p id="stateCount">0</p></div>
+            </div>
+        </div>
+
+        <!-----------------Form Entry Table----------------->
+        <div class="table-section">
+            <h3>📊 Entries Table</h3>
+            <div id="tableContainer"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

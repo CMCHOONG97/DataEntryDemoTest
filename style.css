@@ -1,0 +1,66 @@
+/* --------------- Global Variables --------------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh; padding: 20px;
+}
+.container {
+    max-width: 1400px; margin: 0 auto; background: white;
+    border-radius: 15px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white; padding: 30px; text-align: center;
+}
+.header h1 { font-size: 2.5em; margin-bottom: 10px; }
+
+
+/* --------------- Form Submission --------------- */
+.form-section { padding: 30px; background: #f8f9fa; border-bottom: 3px solid #667eea; }
+.form-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px; margin-bottom: 20px;
+}
+.form-group { display: flex; flex-direction: column; }
+.form-group label { font-weight: 600; margin-bottom: 8px; color: #555; font-size: 0.95em; }
+.form-group input, .form-group select, .form-group textarea {
+    padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em;
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-group.full-width { grid-column: 1 / -1; }
+
+.btn { padding: 12px 30px; border: none; border-radius: 8px; font-size: 1em; font-weight: 600; cursor: pointer; }
+.btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+.btn-secondary { background: #6c757d; color: white; margin-left: 10px; }
+.btn-danger { background: #dc3545; color: white; padding: 8px 16px; font-size: 0.9em; }
+
+
+/* --------------- Filtering --------------- */
+.controls-section { padding: 25px 30px; background: white; border-bottom: 1px solid #dee2e6; }
+.filter-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px; margin-bottom: 20px;
+}
+.stats { display: flex; gap: 20px; margin-top: 15px; flex-wrap: wrap; }
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white; padding: 15px 25px; border-radius: 8px; flex: 1; min-width: 150px;
+}
+.table-section { padding: 30px; overflow-x: auto; }
+th, td { border: 1px solid #dee2e6; padding: 15px; text-align: left; }
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; }
+thead { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+tbody tr:hover { background: #f8f9fa; }
+
+
+/* --------------- Toast --------------- */
+.toast {
+    position: fixed; top: 20px; right: 20px;
+    background: #28a745; color: white;
+    padding: 15px 25px; border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s ease;
+}
+@keyframes slideIn { from { transform: translateX(400px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
